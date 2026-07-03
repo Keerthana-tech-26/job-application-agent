@@ -49,6 +49,18 @@ def get_css() -> str:
         border-radius: 8px;
         font-weight: 600;
         transition: all 0.2s;
+        color: #ffffff !important;
+    }
+
+    /* ── Clear button specific ── */
+    [data-testid="stSidebar"] .stButton > button[kind="secondary"] {
+        background-color: #2d2f3e !important;
+        border: 1px solid #e05c5c !important;
+        color: #e05c5c !important;
+    }
+    [data-testid="stSidebar"] .stButton > button[kind="secondary"]:hover {
+        background-color: #e05c5c !important;
+        color: #ffffff !important;
     }
 
     /* ── Dataframe ── */
@@ -109,15 +121,43 @@ def get_css() -> str:
         color: #c0c4d6;
     }
 
-    /* ── Multiselect + slider labels ── */
-    [data-testid="stWidgetLabel"] p {
+    /* ── All widget labels ── */
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label,
+    label {
+        color: #c0c4d6 !important;
+        font-size: 0.9rem !important;
+        font-weight: 500 !important;
+    }
+
+    /* ── Selectbox text ── */
+    [data-testid="stSelectbox"] div,
+    [data-testid="stSelectbox"] span,
+    [data-testid="stSelectbox"] p {
+        color: #e0e0e0 !important;
+    }
+
+    /* ── Multiselect text ── */
+    [data-testid="stMultiSelect"] span,
+    [data-testid="stMultiSelect"] p,
+    [data-testid="stMultiSelect"] div {
+        color: #e0e0e0 !important;
+    }
+
+    /* ── Slider label ── */
+    [data-testid="stSlider"] label,
+    [data-testid="stSlider"] p {
+        color: #c0c4d6 !important;
+    }
+    [data-testid="stSlider"] [data-testid="stTickBarMin"],
+    [data-testid="stSlider"] [data-testid="stTickBarMax"] {
         color: #9098b1 !important;
-        font-size: 0.85rem !important;
     }
 
     /* ── Caption ── */
     [data-testid="stCaptionContainer"] p {
-        color: #6b7280 !important;
+        color: #9098b1 !important;
+        font-size: 0.85rem !important;
     }
 
     /* ── Info box ── */
@@ -126,6 +166,31 @@ def get_css() -> str:
         border: 1px solid #3d4060 !important;
         color: #c0c4d6 !important;
         border-radius: 10px !important;
+    }
+
+    /* ── Success message ── */
+    [data-testid="stAlert"][kind="success"] {
+        background-color: #1a2e22 !important;
+        border: 1px solid #4caf82 !important;
+        color: #4caf82 !important;
+    }
+
+    /* ── Input fields background ── */
+    [data-testid="stSelectbox"] > div > div,
+    [data-testid="stMultiSelect"] > div > div {
+        background-color: #1e2130 !important;
+        border: 1px solid #3d4060 !important;
+        border-radius: 8px !important;
+    }
+
+    /* ── Update button special styling ── */
+    .update-btn > button {
+        background-color: #7c83ff !important;
+        color: #ffffff !important;
+        border: none !important;
+    }
+    .update-btn > button:hover {
+        background-color: #5c64ff !important;
     }
 </style>
 """

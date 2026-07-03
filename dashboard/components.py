@@ -155,10 +155,17 @@ def render_status_updater(df: pd.DataFrame):
     st.markdown('<p class="section-title">✏️ Update Job Status</p>',
                 unsafe_allow_html=True)
 
+    st.markdown("""
+    <div style="background:#1e2130;border:1px solid #3d4060;
+                border-radius:12px;padding:1.2rem;margin-bottom:1rem;">
+        <p style="color:#9098b1;font-size:0.85rem;margin:0 0 1rem 0;">
+            Select a job and update its status in your Google Sheet
+        </p>
+    """, unsafe_allow_html=True)
+
     col1, col2, col3 = st.columns([3, 2, 1])
 
     with col1:
-        # Dropdown showing title + company for easy selection
         job_options = {
             f"{row['Title']} at {row['Company']}": row['ID']
             for _, row in df.iterrows()
@@ -171,16 +178,29 @@ def render_status_updater(df: pd.DataFrame):
     with col2:
         new_status = st.selectbox(
             "New status",
-            options=["new", "applied", "interview", "offer", "rejected"]
+            options=["new", "applied", "interview", "offer", "rejected"],
+            format_func=lambda x: {
+                "new": "🆕 New",
+                "applied": "📨 Applied",
+                "interview": "🎤 Interview",
+                "offer": "🎉 Offer",
+                "rejected": "❌ Rejected"
+            }.get(x, x)
         )
 
     with col3:
         st.markdown("<br>", unsafe_allow_html=True)
-        update_clicked = st.button("Update", use_container_width=True)
+        update_clicked = st.button(
+            "Update ✓",
+            use_container_width=True,
+            type="primary"
+        )
+
+    st.markdown("</div>", unsafe_allow_html=True)
 
     if update_clicked and selected_label:
         from tracker.sheets_tracker import update_job_status
         job_id = job_options[selected_label]
-        update_job_status(job_id, new_status)
-        st.success(f"✅ Updated to **{new_status}**")
+        update_job_status(job_id, new_status.split(" ")[-1] if " " in new_status else new_status)
+        st.success(f"✅ **{selected_label.split(' at ')[0]}** updated to **{new_status}**")
         st.rerun()
